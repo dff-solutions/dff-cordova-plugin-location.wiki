@@ -1,23 +1,196 @@
 <!-- TOC -->
 
+- [Requirements](#requirements)
+- [Use cases](#use-cases)
+    - [Interfaces](#interfaces)
+        - [LocationPlugin](#locationplugin)
+        - [LocationFilter](#locationfilter)
+        - [LocationUpdateEvent](#locationupdateevent)
+        - [ProximityAlertEvent](#proximityalertevent)
+    - [Actions](#actions)
+        - [setConfig](#setconfig)
+        - [getConfig](#getconfig)
+        - [requestLocationUpdate](#requestlocationupdate)
+        - [deleteLocationUpdateRequets](#deletelocationupdaterequets)
+        - [getLocationUpdateRequests](#getlocationupdaterequests)
+        - [requestProximityAlert](#requestproximityalert)
+        - [deleteProximityAlert](#deleteproximityalert)
+        - [getProximityAlerts](#getproximityalerts)
+        - [getLocations](#getlocations)
+        - [deleteLocations](#deletelocations)
+        - [startForeground](#startforeground)
+        - [stopForeground](#stopforeground)
+        - [getLastKnownLocation](#getlastknownlocation)
+        - [isLocationEnabled](#islocationenabled)
+        - [getProviders](#getproviders)
+        - [isProviderEnabled](#isproviderenabled)
+        - [readDiagnostics](#readdiagnostics)
 - [System design](#system-design)
     - [Permissions](#permissions)
     - [Features](#features)
     - [Service](#service)
     - [Database](#database)
     - [LocationManager](#locationmanager)
+    - [Location filter](#location-filter)
+    - [PendingIntents](#pendingintents)
 - [Configuration](#configuration)
     - [LocationConfig](#locationconfig)
     - [LocationUpdateRequest](#locationupdaterequest)
     - [LocationCriteria](#locationcriteria)
-    - [Accuracy requirement](#accuracy-requirement)
-    - [Power requirement](#power-requirement)
+        - [Accuracy requirement](#accuracy-requirement)
+        - [Power requirement](#power-requirement)
     - [LocationProvider](#locationprovider)
-    - [ProximityAlert](#proximityalert)
+        - [ProximityAlert](#proximityalert)
     - [LocationDbConfig](#locationdbconfig)
+- [Diagnostics](#diagnostics)
 - [Quellen](#quellen)
 
 <!-- /TOC -->
+
+# Requirements
+
+- Android `<= 8`
+- Get location updates from device
+    - Define update criteria
+- Get alerts for geofences (proximity)
+    - Store events in background to allow evaluation later
+
+# Use cases
+
+![Location use cases](out/assets/location-plugin-usecases/location-plugin-usecases.svg)
+
+## Interfaces
+
+### LocationPlugin
+
+```ts
+interface LocationPlugin {
+    setConfig(config: LocationConfig): void;
+    getConfig(): LocationConfig;
+    requestLocationUpdate(request: LocationUpdateRequest): string;
+    deleteLocationUpdateRequets(id: string): boolean;
+    getLocationUpdateRequests(): LocationUpdateRequest[];
+    requestProximityAlert(request: ProximityAlert): string;
+    deleteProximityAlert(id: string): boolean;
+    getProximityAlerts(): ProximityAlert[];
+    getLocations(filter: LocationFilter): Location[];
+    deleteLocations(filter: LocationFilter): number;
+    startForeground(): boolean;
+    stopForeground(): boolean;
+    getLastKnownLocation(provider: string): Location;
+    isLocationEnabled(): boolean;
+    getProviders(): string[];
+    isProviderEnabled(): boolean;
+    readDiagnostics(): LocationDiagnostics;
+
+    onLocationUpdate(): Observable<LocationUpdateEvent>;
+    onProximityAlert(): Observable<ProximityAlertEvent>;
+    onModeChanged(): Observable<{ locationEnabled: boolean }>;
+    onProvidersChanged(): Observable<{ provider: string }>
+}
+```
+
+### LocationFilter
+
+```ts
+interface LocationFilter {
+    ids?: string[];
+    ...
+}
+```
+
+### LocationUpdateEvent
+
+```ts
+interface LocationUpdateEvent {
+    request: LocationUpdateRequest;
+    location: Location;
+}
+```
+
+### ProximityAlertEvent
+
+```ts
+interface ProximityAlertEvent {
+    id: string;
+    alert: ProximityAlert;
+    entering: boolean;
+}
+```
+
+## Actions
+
+### setConfig
+
+Set config for location component. Without configuration no locations
+are requested.
+
+### getConfig
+
+Get current config.
+
+### requestLocationUpdate
+
+Request location updates for given criteria.
+
+### deleteLocationUpdateRequets
+
+Delete location update request.
+
+### getLocationUpdateRequests
+
+Get all known location update requests.
+
+### requestProximityAlert
+
+Request proximity alert.
+
+### deleteProximityAlert
+
+Delete proximit alert.
+
+### getProximityAlerts
+
+Get all known proximity alerts.
+
+### getLocations
+
+Get locations. Might be filtered.
+
+### deleteLocations
+
+Delete locations. Might be filtered.
+
+### startForeground
+
+Start foreground service with notifcation to keep on receiving
+location updates.
+
+### stopForeground
+
+Stop foreground service.
+
+### getLastKnownLocation
+
+Returns a Location indicating the data from the last known location
+fix obtained from the given provider. 
+
+### isLocationEnabled
+
+Get current enabled/disabled state of location.
+
+### getProviders
+
+
+Get all known providers.
+
+### isProviderEnabled
+
+Checks is given provider is enabled.
+
+### readDiagnostics
+
+Read diagbostics.
 
 # System design
 
@@ -25,7 +198,7 @@
 - [ACCESS_COARSE_LOCATION]
 - [ACCESS_FINE_LOCATION]
 - [FOREGROUND_SERVICE]
-- [WAKE_LOCK] to [Keep the device awake]
+- [WAKE_LOCK] to [Keep the device awake]?
 
 ## Features
 - [FEATURE_LOCATION]
@@ -56,12 +229,38 @@ All need uniqe ids.
     - plugin initialize, [ACTION_BOOT_COMPLETED], [ACTION_MY_PACKAGE_REPLACED]
         - load criteria and proximity alerts and listen
         - listen 
-            - [ ] using foreground service or
-            - [ ] PendingIntent?
+            - [ ] using listener or
+            - [x] PendingIntent?
     - location update
         ...
 
+## Location filter
+
+[LocationCriteria](#locationcriteria) do not allow to specify exact
+accurancy in meters ([Accuracy requirement](#accuracy-requirement)).
+There might be a requirements to filter location updates more specific.
+
+## PendingIntents
+
+During runtime a [PendingIntent] for each [LocationUpdateRequest](#locationupdaterequest)and [ProximityAlert](#proximityalert) has to be created.
+To interact with the [LocationManager] those [PendingIntent] have to be kept
+in a Map and referenced by their id.
+
+```java
+Map<String, PendingIntent> pendingIntents;
+```
+
+[PendingIntent]s from location updates and proximity alerts should be
+received by [BroadcastReceiver][broadcasts].
+A [JobService] might be required to get enough time
+to handle location updates in [broadcasts].
+
 # Configuration
+
+- Requests for location updates
+- Requests for proximity alerts
+- Database settings like db name, directory and encryption key.
+- If app should stay in foreground to insist on location updates ([Background Location Limits]).
 
 ## LocationConfig
 
@@ -191,7 +390,7 @@ interface LocationCriteria {
 }
 ```
 
-## Accuracy requirement
+### Accuracy requirement
 
 All details are taken from [Criteria].
 
@@ -237,7 +436,7 @@ const ACCURACY_MEDIUM: number = 2; // (0x00000002)
 const ACCURACY_HIGH: number = 3; // (0x00000003)
 ```
 
-## Power requirement
+### Power requirement
 
 All details are taken from [Criteria].
 
@@ -264,9 +463,9 @@ const POWER_HIGH: number = 3; // (0x00000003)
 type LocationProvider = "gps" | "network" | "passive"
 ```
 
-## ProximityAlert
+### ProximityAlert
 
-All details are taken from [addProximityAlert];
+All details are taken from [addProximityAlert].
 
 ```ts
 interface ProximityAlert {
@@ -318,18 +517,37 @@ interface LocationDbConfig {
 }
 ```
 
+# Diagnostics
+
+Diagnostics give some details about the location functionality.
+Especially interesting when most parts run in background.
+
+```ts
+interface LocationDiagnostics {
+    lastLocation?: number;
+    lastProximityAlert?: number;
+    locationCount?: number;
+}
+```
+
 # Quellen
 
 - [Background Execution Limits]
 - [Background Location Limits]
+- [Broadcasts]
+- [PendingIntent]
+- [JobService]
 - [LocationManager]
-  - [requestLocationUpdates]
-  - [Criteria]
+    - [requestLocationUpdates]
+    - [addProximityAlert]
+    - [Criteria]
 
 [Background Execution Limits]: https://developer.android.com/about/versions/oreo/background
 [Background Location Limits]: https://developer.android.com/about/versions/oreo/background-location-limits
 [Running a service in the foreground]: https://developer.android.com/guide/components/services.html#Foreground
 [Keep the device awake]: https://developer.android.com/training/scheduling/wakelock
+[broadcasts]: https://developer.android.com/guide/components/broadcasts.html
+[JobService]: https://developer.android.com/reference/android/app/job/JobService.html
 [Criteria]: https://developer.android.com/reference/android/location/Criteria.html
 [LocationManager]: https://developer.android.com/reference/android/location/LocationManager.html
 [requestLocationUpdates]: https://developer.android.com/reference/android/location/LocationManager.html#requestLocationUpdates(long,%2520float,%2520android.location.Criteria,%2520android.app.PendingIntent)
@@ -344,3 +562,4 @@ interface LocationDbConfig {
 [FEATURE_LOCATION_NETWORK]: https://developer.android.com/reference/android/content/pm/PackageManager.html#FEATURE_LOCATION_NETWORK
 [FEATURE_LOCATION]: https://developer.android.com/reference/android/content/pm/PackageManager.html#FEATURE_LOCATION
 [realm]: https://realm.io/
+[PendingIntent]: https://developer.android.com/reference/android/app/PendingIntent.html

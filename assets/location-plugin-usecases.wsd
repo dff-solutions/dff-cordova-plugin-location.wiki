@@ -1,0 +1,28 @@
+@startuml location-plugin-usecases
+skinparam shadowing false
+skinparam monochrome true
+
+left to right direction
+
+frame "LocationPlugin-Use Cases" {
+    :App: as app << Application >>
+
+    rectangle ping {
+        app --> (configure)
+        app --> (read config)
+        app --> (request location update)
+        app --> (delete location update request)
+        app --> (request proximity alert)
+        app --> (delete proximity alert request)
+        app --> (get locations)
+        app --> (delete locations)
+        app --> (start foreground)
+        app --> (stop foreground)
+        app --> (getLastKnownLocation)
+        app --> (isLocationEnabled)
+        app --> (get providers)
+        app --> (isProviderEnabled)
+        app --> (read diagnostics)
+    }
+}
+@enduml
