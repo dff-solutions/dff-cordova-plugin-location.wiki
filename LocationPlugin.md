@@ -5,7 +5,7 @@
     - [Features](#features)
     - [Service](#service)
     - [Database](#database)
-    - [[LocationManager]](#locationmanager)
+    - [LocationManager](#locationmanager)
 - [Configuration](#configuration)
     - [LocationConfig](#locationconfig)
     - [LocationUpdateRequest](#locationupdaterequest)
@@ -13,6 +13,7 @@
     - [Accuracy requirement](#accuracy-requirement)
     - [Power requirement](#power-requirement)
     - [LocationProvider](#locationprovider)
+    - [ProximityAlert](#proximityalert)
     - [LocationDbConfig](#locationdbconfig)
 - [Quellen](#quellen)
 
@@ -33,8 +34,10 @@
 
 ## Service
 
-Foreground service with notification ([Running a service in the foreground])
-
+Foreground service with notification ([Running a service in the foreground]).
+Must not handle location specific functionality.
+It should just exist and show notification.
+That marks the app as `in foreground`.
 
 ## Database 
 - [realm] database
@@ -64,9 +67,10 @@ All need uniqe ids.
 
 ```ts
 interface LocationConfig {
-    criterias: LocationCriteria[],
-    db: LocationDbConfig,
-    foreground: boolean
+    locationUpdateRequests: LocationUpdateRequest[];
+    proximityAlerts: ProximityAlert[];
+    db: LocationDbConfig;
+    foreground: boolean;
 }
 ```
 
@@ -114,7 +118,7 @@ interface LocationUpdateRequest {
 ## LocationCriteria
 
 Indicates criteria for selecting a location provider.
-Please see [Criteria] for a detailed descripton.
+Please see [Criteria] for a detailed description.
 
 ```ts
 interface LocationCriteria {
@@ -235,6 +239,8 @@ const ACCURACY_HIGH: number = 3; // (0x00000003)
 
 ## Power requirement
 
+All details are taken from [Criteria].
+
 ```ts
 /**
  * A constant indicating a low power requirement.
@@ -256,6 +262,39 @@ const POWER_HIGH: number = 3; // (0x00000003)
 
 ```ts
 type LocationProvider = "gps" | "network" | "passive"
+```
+
+## ProximityAlert
+
+All details are taken from [addProximityAlert];
+
+```ts
+interface ProximityAlert {
+    /**
+     * Unique id to update/delete alert.
+     */
+    id: string;
+
+    /**
+     * The latitude of the central point of the alert region.
+     */
+    latitude: number;
+
+    /**
+     * The longitude of the central point of the alert region.
+     */
+    longitude: number;
+
+    /**
+     * The radius of the central point of the alert region, in meters
+     */
+    radius: number;
+
+    /**
+     * Time for this proximity alert, in milliseconds, or -1 to indicate no expiration
+     */
+    expiration: number
+}
 ```
 
 ## LocationDbConfig
@@ -294,6 +333,7 @@ interface LocationDbConfig {
 [Criteria]: https://developer.android.com/reference/android/location/Criteria.html
 [LocationManager]: https://developer.android.com/reference/android/location/LocationManager.html
 [requestLocationUpdates]: https://developer.android.com/reference/android/location/LocationManager.html#requestLocationUpdates(long,%2520float,%2520android.location.Criteria,%2520android.app.PendingIntent)
+[addProximityAlert]: https://developer.android.com/reference/android/location/LocationManager.html#addProximityAlert(double,%2520double,%2520float,%2520long,%2520android.app.PendingIntent)
 [ACCESS_COARSE_LOCATION]: https://developer.android.com/reference/android/Manifest.permission.html#ACCESS_COARSE_LOCATION
 [ACCESS_FINE_LOCATION]: https://developer.android.com/reference/android/Manifest.permission.html#ACCESS_FINE_LOCATION
 [FOREGROUND_SERVICE]: https://developer.android.com/reference/android/Manifest.permission.html#FOREGROUND_SERVICE
