@@ -1,0 +1,16 @@
+@startuml location-classes
+
+skinparam shadowing false
+skinparam monochrome true
+
+interface Location {
+    +id: string
+    +accuracy: number
+    +altitude?: number
+    +bearing: number
+    +latitude: number
+    +longitude: number
+    +speed?: number
+    +time: number
+}
+@enduml

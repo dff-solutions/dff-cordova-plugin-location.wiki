@@ -3,4 +3,5 @@ für das Abfragen von Positionen (Locations).
 
 # Inhalt
 
+- [Location](Location)
 - [LocationPlugin](LocationPlugin)
