@@ -95,6 +95,7 @@ interface LocationPlugin {
 ```ts
 interface LocationFilter {
     ids?: string[];
+    limit?: number;
     ...
 }
 ```
@@ -266,8 +267,8 @@ to handle location updates in [broadcasts].
 
 ```ts
 interface LocationConfig {
-    locationUpdateRequests: LocationUpdateRequest[];
-    proximityAlerts: ProximityAlert[];
+    locationUpdateRequests: { [key: string]: LocationUpdateRequest };
+    proximityAlerts: { [key: string]: ProximityAlert };
     db: LocationDbConfig;
     foreground: boolean;
 }
@@ -289,7 +290,7 @@ interface LocationUpdateRequest {
     /**
      * Optional criteria for location updates.
      */
-    citeria?: LocationCriteria;
+    criteria?: LocationCriteria;
 
     /**
      * Minimum time interval between location updates, in milliseconds.
@@ -492,7 +493,7 @@ interface ProximityAlert {
     /**
      * Time for this proximity alert, in milliseconds, or -1 to indicate no expiration
      */
-    expiration: number
+    expiration: number;
 }
 ```
 
@@ -524,7 +525,7 @@ Especially interesting when most parts run in background.
 
 ```ts
 interface LocationDiagnostics {
-    lastLocation?: number;
+    lastLocationUpdate?: number;
     lastProximityAlert?: number;
     locationCount?: number;
 }

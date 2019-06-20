@@ -33,12 +33,17 @@ interface Location {
     /**
      * Longitude, in degrees. 
      */
-    longitude: number
+    longitude: number;
 
     /**
      * Speed if it is available, in meters/second over ground.
      */
     speed?: number;
+
+    /**
+     * Name of the provider that generated this fix
+     */
+    provider: string;
 
     /**
      * UTC time of this fix, in milliseconds since January 1, 1970. 
