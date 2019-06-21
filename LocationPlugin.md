@@ -557,9 +557,15 @@ Especially interesting when most parts run in background.
 
 ```ts
 interface LocationDiagnostics {
+    /**
+     * Time of last location update in milliseconds.
+     */
     lastLocationUpdate?: number;
+
+    /**
+     * Time of last proximity in milliseconds.
+     */
     lastProximityAlert?: number;
-    locationCount?: number;
 }
 ```
 
