@@ -14,6 +14,8 @@ frame "LocationPlugin-Use Cases" {
         app --> (delete location update request)
         app --> (request proximity alert)
         app --> (delete proximity alert request)
+        app --> (pause)
+        app --> (resume)
         app --> (get locations)
         app --> (delete locations)
         app --> (start foreground)

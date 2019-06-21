@@ -16,6 +16,8 @@
         - [requestProximityAlert](#requestproximityalert)
         - [deleteProximityAlert](#deleteproximityalert)
         - [getProximityAlerts](#getproximityalerts)
+        - [pause](#pause)
+        - [resume](#resume)
         - [getLocations](#getlocations)
         - [deleteLocations](#deletelocations)
         - [startForeground](#startforeground)
@@ -154,6 +156,14 @@ Delete proximit alert.
 
 Get all known proximity alerts.
 
+### pause
+
+Pause location updates and proximity alerts.
+
+### resume
+
+Resume location updates and proximity alerts.
+
 ### getLocations
 
 Get locations. Might be filtered.
@@ -262,15 +272,37 @@ to handle location updates in [broadcasts].
 - Requests for proximity alerts
 - Database settings like db name, directory and encryption key.
 - If app should stay in foreground to insist on location updates ([Background Location Limits]).
+- If location requests and proximity alert are paused.
 
 ## LocationConfig
 
 ```ts
 interface LocationConfig {
+    /**
+     * Location update requests.
+     */
     locationUpdateRequests: { [key: string]: LocationUpdateRequest };
+
+    /**
+     * Proximity alerts.
+     */
     proximityAlerts: { [key: string]: ProximityAlert };
+
+    /**
+     * Database configuration.
+     */
     db: LocationDbConfig;
+
+    /**
+     * If app should stay in foreground to actively receive 
+     * location updates when not in foreground.
+     */
     foreground: boolean;
+
+    /**
+     * If location updates and proximity updates should be paused.
+     */
+    paused: boolean;
 }
 ```
 
