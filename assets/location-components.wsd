@@ -33,6 +33,10 @@ frame location {
             [ProximityAlertBR]
         }
 
+        package services {
+            [LocationForegroundService]
+        }
+
         database realm {
             [GeoLocation]
 
@@ -50,6 +54,7 @@ frame location {
     [LocationConfigUpdateManager] --> [LocationConfigHelper] : set config
     [LocationConfigUpdateManager] --> [LocationUpdateManager] : start / stop
     [LocationUpdateManager] --> [LocationManager] : request / remove
+    [LocationUpdateManager] --> [LocationForegroundService] : start / stop
 
     [StartLocationBR] --> [LocationUpdateManager] : start
 
