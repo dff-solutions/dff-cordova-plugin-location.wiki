@@ -1,0 +1,63 @@
+@startuml location-components
+
+skinparam shadowing false
+skinparam monochrome true
+
+frame location {
+    package "plugin" {
+        package "actions" {
+            [setConfig]
+
+            [getConfig]
+
+            [onLocationUpdate]
+
+            [onProximityAlert]
+        }
+    }
+
+    package "core" {
+        package config {
+            [LocationConfigHelper]
+
+            [LocationConfigUpdateManager]
+        }
+
+        package "Location" {
+            [LocationUpdateManager]
+        }
+
+        package "receivers" {
+            [StartLocationBR]
+            [LocationUpdateBR]
+            [ProximityAlertBR]
+        }
+
+        database realm {
+            [GeoLocation]
+
+            [ProximityAlertEvent]
+        }
+    }
+
+    package "android" {
+        [LocationManager]
+    }
+
+    [setConfig] --> [LocationConfigUpdateManager] : set config
+    [getConfig] --> [LocationConfigUpdateManager] : get config
+
+    [LocationConfigUpdateManager] --> [LocationConfigHelper] : set config
+    [LocationConfigUpdateManager] --> [LocationUpdateManager] : start / stop
+    [LocationUpdateManager] --> [LocationManager] : request / remove
+
+    [StartLocationBR] --> [LocationUpdateManager] : start
+
+    [LocationUpdateBR] --> [GeoLocation] : insert
+    [LocationUpdateBR] --> [onLocationUpdate] : send event
+
+    [ProximityAlertBR] --> [ProximityAlertEvent] : insert
+    [ProximityAlertBR] --> [onProximityAlert] : send event
+}
+
+@enduml

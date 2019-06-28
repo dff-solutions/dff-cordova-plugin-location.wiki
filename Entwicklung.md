@@ -1,5 +1,6 @@
 <!-- TOC -->
 
+- [Komponenten](#komponenten)
 - [TODO](#todo)
     - [[LocationPlugin]](#locationplugin)
         - [Models](#models)
@@ -13,6 +14,26 @@
         - [Dokumentation](#dokumentation)
 
 <!-- /TOC -->
+
+# Komponenten
+
+Ein grober Aufbau der Location-Komponenten.
+Zeigt die grundlegenden Abhängigkeiten.
+Die wichtigsten Punkte sind
+
+- set/config geht durch den `LocationConfigUpdateManager`.
+  Dieser sorgt dafür, dass bei einem Update der Konfiguration
+  auch die Location Update Requests und die Proximity Alerts
+  beim `LocationManager` entfernt und hinzugefügt werden.
+
+- Der `BroadcastReceiver` `StartLocationBR` wird nach dem Neustart des
+  Geräts und nach der Aktualisierung der App ausgeführt.
+  Er startet die Abfrage von Posisitionen.
+
+- `LocationUpdateBR` und `ProximityAlertBR` speichern die Position bzw. 
+  den Geofence-Event in der Datenbank und triggern einen Event zu `JavaScript`.
+
+![Location Komponenten](out/assets/location-components/location-components.svg)
 
 # TODO
 
@@ -100,10 +121,10 @@
 
 ### Module in Repositories verschieben ([ShuttlePingLocation])
 
-- Shared
+- [ ] Shared
     - `shared` :fast_forward: `dff-cordova-plugin-shared`
 - [ ] Shuttle
-    - `shuttle-core` :fast_forward: `dff-cordova-plugin-shuttle-core`x
+    - `shuttle-core` :fast_forward: `dff-cordova-plugin-shuttle-core`
 - [ ] Ping
     - `ping-core` :fast_forward: `dff-cordova-plugin-ping-core`
     - `ping-plugin` :fast_forward: `dff-cordova-plugin-ping`
