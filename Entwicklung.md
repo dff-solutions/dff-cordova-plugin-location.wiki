@@ -85,7 +85,8 @@ Die wichtigsten Punkte sind
     - [ ] Prüfen ob Logik in einen `Job` ausgelagert werden muss
         - [JobScheduler]
         - [WorkManager]
-    - [ ] Unit- und Instrumentation-Tests
+- [ ] ForegroundService ❗️ 
+- [ ] Unit- und Instrumentation-Tests
 
 ### Actions
 
