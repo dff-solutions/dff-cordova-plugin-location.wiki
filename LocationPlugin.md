@@ -75,6 +75,8 @@ interface LocationPlugin {
     requestProximityAlert(request: ProximityAlert): string;
     deleteProximityAlert(id: string): boolean;
     getProximityAlerts(): ProximityAlert[];
+    pause(): void;
+    resume(): void;
     getLocations(filter: LocationFilter): Location[];
     deleteLocations(filter: LocationFilter): number;
     startForeground(): boolean;
@@ -115,7 +117,6 @@ interface LocationUpdateEvent {
 
 ```ts
 interface ProximityAlertEvent {
-    id: string;
     alert: ProximityAlert;
     entering: boolean;
 }
@@ -366,7 +367,7 @@ interface LocationCriteria {
      * Indicates whether the provider must provide altitude information.
      * Not all fixes are guaranteed to contain such information.
      */
-    altitudeRequired: boolean;
+    isAltitudeRequired: boolean;
 
     /**
      * Indicates the desired bearing accuracy.
@@ -379,12 +380,12 @@ interface LocationCriteria {
      * Indicates whether the provider must provide bearing information.
      * Not all fixes are guaranteed to contain such information.
      */
-    bearingRequired: boolean;
+    isBearingRequired: boolean;
 
     /**
      * Indicates whether the provider is allowed to incur monetary cost.
      */
-    costAllowed: boolean;
+    isCostAllowed: boolean;
 
     /**
      * Indicates the desired horizontal accuracy (latitude and longitude).
@@ -411,7 +412,7 @@ interface LocationCriteria {
     /**
      * Indicates whether the provider must provide speed information.
      */
-    speedRequired: boolean;
+    isSpeedRequired: boolean;
 
     /**
      * Indicates the desired vertical accuracy (altitude).
@@ -575,6 +576,7 @@ interface LocationDiagnostics {
 - [Background Location Limits]
 - [Broadcasts]
 - [PendingIntent]
+    - [PendingIntent.equals]
 - [JobService]
 - [LocationManager]
     - [requestLocationUpdates]
@@ -602,3 +604,4 @@ interface LocationDiagnostics {
 [FEATURE_LOCATION]: https://developer.android.com/reference/android/content/pm/PackageManager.html#FEATURE_LOCATION
 [realm]: https://realm.io/
 [PendingIntent]: https://developer.android.com/reference/android/app/PendingIntent.html
+[PendingIntent.equals]: https://developer.android.com/reference/android/app/PendingIntent.html#equals(java.lang.Object)
