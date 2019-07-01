@@ -90,20 +90,20 @@ Die wichtigsten Punkte sind
 
 ### Actions
 
-- [ ] setConfig
-- [ ] getConfig
+- [x] setConfig
+- [x] getConfig
 - [ ] requestLocationUpdate
 - [ ] deleteLocationUpdateRequets
 - [ ] getLocationUpdateRequests
 - [ ] requestProximityAlert
 - [ ] deleteProximityAlert
 - [ ] getProximityAlerts
-- [ ] pause
-- [ ] resume
+- [x] pause
+- [x] resume
 - [ ] getLocations
 - [ ] deleteLocations
-- [ ] startForeground
-- [ ] stopForeground
+- [x] startForeground
+- [x] stopForeground
 - [x] getLastKnownLocation
 - [x] isLocationEnabled
 - [x] getProviders
