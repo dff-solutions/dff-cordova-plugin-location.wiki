@@ -92,12 +92,12 @@ Die wichtigsten Punkte sind
 
 - [x] setConfig
 - [x] getConfig
-- [ ] requestLocationUpdate
-- [ ] deleteLocationUpdateRequets
-- [ ] getLocationUpdateRequests
-- [ ] requestProximityAlert
-- [ ] deleteProximityAlert
-- [ ] getProximityAlerts
+- [x] requestLocationUpdate
+- [x] deleteLocationUpdateRequests
+- [x] getLocationUpdateRequests
+- [x] requestProximityAlert
+- [x] deleteProximityAlert
+- [x] getProximityAlerts
 - [x] pause
 - [x] resume
 - [ ] getLocations
