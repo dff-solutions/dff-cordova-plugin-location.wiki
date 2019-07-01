@@ -100,8 +100,8 @@ Die wichtigsten Punkte sind
 - [x] getProximityAlerts
 - [x] pause
 - [x] resume
-- [ ] getLocations
-- [ ] deleteLocations
+- [x] getLocations
+- [x] deleteLocations
 - [x] startForeground
 - [x] stopForeground
 - [x] getLastKnownLocation
