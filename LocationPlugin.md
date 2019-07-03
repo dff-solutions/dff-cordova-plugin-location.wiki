@@ -69,12 +69,53 @@
 interface LocationPlugin {
     setConfig(config: LocationConfig): void;
     getConfig(): LocationConfig;
+
+    /**
+     * Request location update.
+     *
+     * @param {LocationUpdateRequest} request
+     * @return request id.
+     */
     requestLocationUpdate(request: LocationUpdateRequest): string;
-    deleteLocationUpdateRequets(id: string): boolean;
-    getLocationUpdateRequests(): LocationUpdateRequest[];
-    requestProximityAlert(request: ProximityAlert): string;
-    deleteProximityAlert(id: string): boolean;
-    getProximityAlerts(): ProximityAlert[];
+
+    /**
+     * Delete location update request.
+     *
+     * @param {string} id request id
+     * @return Deleted request or null if no request with this id exists.
+     */
+    deleteLocationUpdateRequest(id: string): LocationUpdateRequest | null;
+
+    /**
+     * Get all known location update requests.
+     *
+     * @return All requets.
+     */
+    getLocationUpdateRequests(): { [key: string]: LocationUpdateRequest };
+
+    /**
+     * Add proximity alert.
+     *
+     * @param {ProximityAlert} alert alert
+     * @return Alert id.
+     */
+    requestProximityAlert(alert: ProximityAlert): string;
+
+    /**
+     * Delete proximit alert.
+     *
+     * @param {string} id alert id
+     * @return Deleted request or null if no alert with this id exists.
+     */
+    deleteProximityAlert(id: string): ProximityAlert | null;
+
+    /**
+     * Get all proximity alerts.
+     *
+     * @return all known alerts
+     */
+    getProximityAlerts(): { [key: string]: ProximityAlert };
+
     pause(): void;
     resume(): void;
     getLocations(filter: LocationFilter): Location[];
