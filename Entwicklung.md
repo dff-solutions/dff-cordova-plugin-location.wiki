@@ -61,11 +61,11 @@ Die wichtigsten Punkte sind
 ### Location und Proximity Alerts (Geofences)
 
 - [x] IntentFactory
-- [ ] `LocationUpdateManager``
+- [x] `LocationUpdateManager`
     - [x] Positions updates erfragen
-    - [ ] Updates für Positionen entfernen
+    - [x] Updates für Positionen entfernen
             ggf. Diff speichern und berechnen
-    - [ ] **Trigger bem aktualisieren der Konfiguration** :exclamation:
+    - [x] **Trigger bem aktualisieren der Konfiguration** :exclamation:
         - **Roter Kasten** `LocationConfigUpdateManager`
     - [ ] Unit- und Instrumentation-Tests
 - [ ] `BroadcastReceiver`
@@ -85,6 +85,7 @@ Die wichtigsten Punkte sind
     - [ ] Prüfen ob Logik in einen `Job` ausgelagert werden muss
         - [JobScheduler]
         - [WorkManager]
+        - [x] `goAsync`
 - [ ] ForegroundService ❗️ 
 - [ ] Unit- und Instrumentation-Tests
 
@@ -109,6 +110,12 @@ Die wichtigsten Punkte sind
 - [x] getProviders
 - [x] isProviderEnabled
 - [x] readDiagnostics
+
+- [ ] realm
+    - [ ] Compact
+    - [ ] Delete
+    - [ ] DeleteAll
+    - [ ] GetDatabaseInformation
 
 
 ## [PingPlugin]
