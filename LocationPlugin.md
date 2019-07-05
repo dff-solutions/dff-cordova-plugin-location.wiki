@@ -6,6 +6,9 @@
         - [LocationPlugin](#locationplugin)
         - [LocationFilter](#locationfilter)
         - [LocationUpdateEvent](#locationupdateevent)
+        - [LocationStatusChangedEvent](#locationstatuschangedevent)
+        - [ProviderStatus](#providerstatus)
+        - [ProviderEnabledEvent](#providerenabledevent)
         - [ProximityAlertEvent](#proximityalertevent)
     - [Actions](#actions)
         - [setConfig](#setconfig)
@@ -149,8 +152,64 @@ interface LocationFilter {
 
 ```ts
 interface LocationUpdateEvent {
-    request: LocationUpdateRequest;
+    /**
+     * Location update request id
+     */
+    requestId: string;
+
+    /**
+     * Location provided
+     */
     location: Location;
+}
+```
+
+### LocationStatusChangedEvent
+
+```ts
+interface LocationStatusChangedEvent {
+    /**
+     * Provider name. Is null till API level 29.
+     */
+    provider?: string;
+
+    /**
+     * Status of provider
+     */
+    status: ProviderStatus;
+
+    /**
+     * Friendly name of status.
+     */
+    statusName: string;
+}
+```
+
+### ProviderStatus
+
+```ts
+const AVAILABLE: number = 2; // (0x00000002)
+
+const OUT_OF_SERVICE: number = 0; // (0x00000000)
+
+const TEMPORARILY_UNAVAILABLE: number =  1; // (0x00000001)
+
+type ProviderStatus = AVAILABLE | OUT_OF_SERVICE | TEMPORARILY_UNAVAILABLE;
+```
+
+### ProviderEnabledEvent
+
+```ts
+interface ProviderEnabledEvent {
+    /**
+     * Provider name. Is null till API level 29.
+     */
+    provider? string;
+
+    /**
+     * If provider is disabled or enabled
+     */
+    enabled: boolean;
 }
 ```
 
@@ -158,8 +217,26 @@ interface LocationUpdateEvent {
 
 ```ts
 interface ProximityAlertEvent {
-    alert: ProximityAlert;
+    /**
+     * Unique id of event.
+     */
+    id: string;
+
+    /**
+     * Id of related proximity alert.
+     */
+    alertId: string;
+
+    /**
+     * UTC time of this event, in milliseconds since January 1, 1970.
+     */
+    time: number;
+
+    /**
+     * If device is entering or exiting region.
+     */
     entering: boolean;
+
 }
 ```
 
