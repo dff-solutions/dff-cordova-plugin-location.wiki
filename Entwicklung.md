@@ -67,15 +67,13 @@ Die wichtigsten Punkte sind
             ggf. Diff speichern und berechnen
     - [x] **Trigger bem aktualisieren der Konfiguration** :exclamation:
         - **Roter Kasten** `LocationConfigUpdateManager`
-    - [ ] Unit- und Instrumentation-Tests
+    - [x] Unit- und Instrumentation-Tests
 - [ ] `BroadcastReceiver`
-    - [ ] Events werfen
-        - Positions Update
-        - Geofence
-        - Location Provider enabled
-            - KEY_PROVIDER_ENABLED
-        - Location Provider status update
-            - KEY_STATUS_CHANGED
+    - [x] Events werfen
+        - [x] Positions Update
+        - [x] Geofence
+        - [x] Location Provider enabled (`KEY_PROVIDER_ENABLED`)
+        - [x] Location Provider status update (`KEY_STATUS_CHANGED`)
         - ggf.
             - [LocationListener.onProviderEnabled]
             - [LocationListener.onProviderDisabled]
@@ -86,7 +84,7 @@ Die wichtigsten Punkte sind
         - [JobScheduler]
         - [WorkManager]
         - [x] `goAsync`
-- [ ] ForegroundService ❗️ 
+- [x] ForegroundService ❗️ 
 - [ ] Unit- und Instrumentation-Tests
 
 ### Actions
