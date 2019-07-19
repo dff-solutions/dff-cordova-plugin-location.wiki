@@ -78,7 +78,7 @@ Die wichtigsten Punkte sind
             - [LocationListener.onProviderEnabled]
             - [LocationListener.onProviderDisabled]
             - [LocationListener.onStatusChanged]
-        - [ ] Event an `JavaScript` senden
+        - [x] Event an `JavaScript` senden
                 (`CallbackHandler`, `CallbackHandlerHelper`)
     - [ ] Prüfen ob Logik in einen `Job` ausgelagert werden muss
         - [JobScheduler]
@@ -109,11 +109,11 @@ Die wichtigsten Punkte sind
 - [x] isProviderEnabled
 - [x] readDiagnostics
 
-- [ ] realm
-    - [ ] Compact
-    - [ ] Delete
-    - [ ] DeleteAll
-    - [ ] GetDatabaseInformation
+- [x] realm
+    - [x] Compact
+    - [x] Delete
+    - [x] DeleteAll
+    - [x] GetDatabaseInformation
 
 
 ## [PingPlugin]
