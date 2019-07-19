@@ -7,9 +7,11 @@
         - [Dagger](#dagger)
         - [[realm]](#realm)
         - [Location und Proximity Alerts (Geofences)](#location-und-proximity-alerts-geofences)
+        - [Ionic native](#ionic-native)
+        - [[ShuttlePingLocation]](#shuttlepinglocation)
         - [Actions](#actions)
     - [[PingPlugin]](#pingplugin)
-    - [[ShuttlePingLocation]](#shuttlepinglocation)
+    - [[ShuttlePingLocation]](#shuttlepinglocation-1)
         - [Module in Repositories verschieben ([ShuttlePingLocation])](#module-in-repositories-verschieben-shuttlepinglocation)
         - [Dokumentation](#dokumentation)
 
@@ -80,12 +82,20 @@ Die wichtigsten Punkte sind
             - [LocationListener.onStatusChanged]
         - [x] Event an `JavaScript` senden
                 (`CallbackHandler`, `CallbackHandlerHelper`)
-    - [ ] Prüfen ob Logik in einen `Job` ausgelagert werden muss
+    - [x] Prüfen ob Logik in einen `Job` ausgelagert werden muss
         - [JobScheduler]
         - [WorkManager]
         - [x] `goAsync`
 - [x] ForegroundService ❗️ 
 - [ ] Unit- und Instrumentation-Tests
+
+### Ionic native
+
+- [ ] Neue Version mit [LocationPlugin] und `LocationRealm` in `master`
+
+### [ShuttlePingLocation]
+
+- [ ] Neues Beta-Release erstellen
 
 ### Actions
 

@@ -133,8 +133,8 @@ interface LocationPlugin {
 
     onLocationUpdate(): Observable<LocationUpdateEvent>;
     onProximityAlert(): Observable<ProximityAlertEvent>;
-    onModeChanged(): Observable<{ locationEnabled: boolean }>;
-    onProvidersChanged(): Observable<{ provider: string }>
+    onLocationStatusChanged(): Observable<LocationStatusChangedEvent>;
+    onProviderEnabled(): Observable<ProviderEnabledEvent>
 }
 ```
 
@@ -188,13 +188,11 @@ interface LocationStatusChangedEvent {
 ### ProviderStatus
 
 ```ts
-const AVAILABLE: number = 2; // (0x00000002)
-
-const OUT_OF_SERVICE: number = 0; // (0x00000000)
-
-const TEMPORARILY_UNAVAILABLE: number =  1; // (0x00000001)
-
-type ProviderStatus = AVAILABLE | OUT_OF_SERVICE | TEMPORARILY_UNAVAILABLE;
+export enum ProviderStatus {
+    OUT_OF_SERVICE = 0,
+    TEMPORARILY_UNAVAILABLE = 1,
+    AVAILABLE = 2,
+}
 ```
 
 ### ProviderEnabledEvent
@@ -204,7 +202,7 @@ interface ProviderEnabledEvent {
     /**
      * Provider name. Is null till API level 29.
      */
-    provider? string;
+    provider?: string;
 
     /**
      * If provider is disabled or enabled
