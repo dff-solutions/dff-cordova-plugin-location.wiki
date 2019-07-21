@@ -5,49 +5,64 @@ Please see [Location](https://developer.android.com/reference/android/location/L
 
 ```ts
 interface Location {
-    /**
-     * Unique id of location.
-     */
-    id: string;
+  /**
+   * Unique id of location.
+   */
+  id: string;
 
-    /**
-     * Estimated horizontal accuracy of this location, radial, in meters.
-     */
-    accuracy: number;
+  /**
+   * Estimated horizontal accuracy of this location, radial, in meters.
+   */
+  accuracy?: number;
 
-    /**
-     * Altitude if available, in meters above the WGS 84 reference ellipsoid. 
-     */
-    altitude?: number;
+  /**
+   * Altitude if available, in meters above the WGS 84 reference ellipsoid.
+   */
+  altitude?: number;
 
-    /**
-     * Bearing, in degrees.
-     */
-    bearing: number;
+  /**
+   * Bearing, in degrees.
+   */
+  bearing?: number;
 
-    /**
-     * Latitude, in degrees. 
-     */
-    latitude: number;
+  /**
+   * Estimated bearing accuracy of this location, in degrees.
+   */
+  bearingAccuracyDegrees?: number;
 
-    /**
-     * Longitude, in degrees. 
-     */
-    longitude: number;
+  /**
+   * Latitude, in degrees.
+   */
+  latitude: number;
 
-    /**
-     * Speed if it is available, in meters/second over ground.
-     */
-    speed?: number;
+  /**
+   * Longitude, in degrees.
+   */
+  longitude: number;
 
-    /**
-     * Name of the provider that generated this fix
-     */
-    provider: string;
+  /**
+   * Speed if it is available, in meters/second over ground.
+   */
+  speed?: number;
 
-    /**
-     * UTC time of this fix, in milliseconds since January 1, 1970. 
-     */
-    time: number;
+  /**
+   * Estimated speed accuracy of this location, in meters per second.
+   */
+  speedAccuracyMetersPerSecond?: number; // float
+
+  /**
+   * Name of the provider that generated this fix
+   */
+  provider?: string;
+
+  /**
+   * UTC time of this fix, in milliseconds since January 1, 1970.
+   */
+  time: number;
+
+  /**
+   * Estimated vertical accuracy of this location, in meters.
+   */
+  verticalAccuracyMeters?: number; // float
 }
 ```
