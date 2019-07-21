@@ -28,7 +28,7 @@ interface Location {
   /**
    * Estimated bearing accuracy of this location, in degrees.
    */
-  bearingAccuracyDegrees?: number; // float
+  bearingAccuracy?: number; // float
 
   /**
    * Latitude, in degrees.
@@ -48,7 +48,7 @@ interface Location {
   /**
    * Estimated speed accuracy of this location, in meters per second.
    */
-  speedAccuracyMetersPerSecond?: number; // float
+  speedAccuracy?: number; // float
 
   /**
    * Name of the provider that generated this fix
@@ -63,6 +63,6 @@ interface Location {
   /**
    * Estimated vertical accuracy of this location, in meters.
    */
-  verticalAccuracyMeters?: number; // float
+  verticalAccuracy?: number; // float
 }
 ```
