@@ -13,37 +13,37 @@ interface Location {
   /**
    * Estimated horizontal accuracy of this location, radial, in meters.
    */
-  accuracy?: number;
+  accuracy?: number; // float
 
   /**
    * Altitude if available, in meters above the WGS 84 reference ellipsoid.
    */
-  altitude?: number;
+  altitude?: number; // double
 
   /**
    * Bearing, in degrees.
    */
-  bearing?: number;
+  bearing?: number; // float
 
   /**
    * Estimated bearing accuracy of this location, in degrees.
    */
-  bearingAccuracyDegrees?: number;
+  bearingAccuracyDegrees?: number; // float
 
   /**
    * Latitude, in degrees.
    */
-  latitude: number;
+  latitude: number; // double
 
   /**
    * Longitude, in degrees.
    */
-  longitude: number;
+  longitude: number; // double
 
   /**
    * Speed if it is available, in meters/second over ground.
    */
-  speed?: number;
+  speed?: number; // float
 
   /**
    * Estimated speed accuracy of this location, in meters per second.
@@ -58,7 +58,7 @@ interface Location {
   /**
    * UTC time of this fix, in milliseconds since January 1, 1970.
    */
-  time: number;
+  time: number; // long
 
   /**
    * Estimated vertical accuracy of this location, in meters.
