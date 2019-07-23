@@ -107,6 +107,8 @@ Die wichtigsten Punkte sind
 - [x] requestProximityAlert
 - [x] deleteProximityAlert
 - [x] getProximityAlerts
+- [x] deleteProximityAlertEvents
+- [x] getProximityAlertEvents
 - [x] pause
 - [x] resume
 - [x] getLocations
@@ -115,9 +117,14 @@ Die wichtigsten Punkte sind
 - [x] stopForeground
 - [x] getLastKnownLocation
 - [x] isLocationEnabled
-- [x] getProviders
+- [x] getAllProviders
+- [x] getProvider"
 - [x] isProviderEnabled
 - [x] readDiagnostics
+- [x] onLocationStatusChanged
+- [x] onLocationUpdate
+- [x] onProviderEnabled
+- [x] onProximityAlert
 
 - [x] realm
     - [x] Compact
