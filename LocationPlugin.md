@@ -484,16 +484,14 @@ All need uniqe ids.
 
 ## LocationManager
 - publish functionality though plugin actions
-- store citeria and proximity alerts
-
+- store criteria and proximity alerts
 - on
     - plugin initialize, [ACTION_BOOT_COMPLETED], [ACTION_MY_PACKAGE_REPLACED]
         - load criteria and proximity alerts and listen
         - listen 
             - [ ] using listener or
             - [x] PendingIntent?
-    - location update
-        ...
+    - location update ...
 
 ## Location filter
 
@@ -561,17 +559,17 @@ interface LocationConfig {
 ```ts
 interface LocationDbConfig {
   /**
-   * Directory for database
+   * Directory for database.
    */
   directory?: string;
 
   /**
-   * Encryption key for database
+   * Encryption key for database.
    */
   key?: number[];
 
   /**
-   * Name of database file
+   * Name of database file.
    */
   name?: string;
 }
