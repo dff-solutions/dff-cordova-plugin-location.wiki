@@ -10,6 +10,7 @@
         - [ProviderStatus](#providerstatus)
         - [ProviderEnabledEvent](#providerenabledevent)
         - [ProximityAlertEvent](#proximityalertevent)
+        - [ProximityAlertEventFilter](#proximityalerteventfilter)
     - [Actions](#actions)
         - [setConfig](#setconfig)
         - [getConfig](#getconfig)
@@ -23,13 +24,20 @@
         - [resume](#resume)
         - [getLocations](#getlocations)
         - [deleteLocations](#deletelocations)
+        - [getProximityAlertEvents](#getproximityalertevents)
+        - [deleteProximityAlertEvents](#deleteproximityalertevents)
         - [startForeground](#startforeground)
         - [stopForeground](#stopforeground)
         - [getLastKnownLocation](#getlastknownlocation)
         - [isLocationEnabled](#islocationenabled)
-        - [getProviders](#getproviders)
+        - [getAllProvider](#getallprovider)
+        - [getProvider](#getprovider)
         - [isProviderEnabled](#isproviderenabled)
         - [readDiagnostics](#readdiagnostics)
+        - [onLocationStatusChanged](#onlocationstatuschanged)
+        - [onLocationUpdate](#onlocationupdate)
+        - [onProviderEnabled](#onproviderenabled)
+        - [onProximityAlert](#onproximityalert)
 - [System design](#system-design)
     - [Permissions](#permissions)
     - [Features](#features)
@@ -40,13 +48,13 @@
     - [PendingIntents](#pendingintents)
 - [Configuration](#configuration)
     - [LocationConfig](#locationconfig)
+        - [LocationDbConfig](#locationdbconfig)
     - [LocationUpdateRequest](#locationupdaterequest)
     - [LocationCriteria](#locationcriteria)
         - [Accuracy requirement](#accuracy-requirement)
         - [Power requirement](#power-requirement)
     - [LocationProvider](#locationprovider)
-        - [ProximityAlert](#proximityalert)
-    - [LocationDbConfig](#locationdbconfig)
+    - [ProximityAlert](#proximityalert)
 - [Diagnostics](#diagnostics)
 - [Quellen](#quellen)
 
@@ -119,6 +127,22 @@ interface LocationPlugin {
      */
     getProximityAlerts(): { [key: string]: ProximityAlert };
 
+    /**
+     * Delete proximity alert events filtert by parameters.
+     *
+     * @param {ProximityAlertEventFilter} filter for filtering proximity alert events
+     * @return 1 if success, 0 otherwise
+     */
+    deleteProximityAlertEvents(filter: ProximityAlertEventFilter): number;
+
+    /**
+ * Returns an array of proximity alert events filtered by given parameters.
+ * 
+ * @param {ProximityAlertEventFilter} filter for filtering proximity alert events 
+ * @return {ProximityAlertsEvents[]} array of proximity alert events
+ */
+    getProximityAlerts(filter: ProximityAlertEventFilter): ProximityAlertsEvents[];
+
     pause(): void;
     resume(): void;
     getLocations(filter: LocationFilter): Location[];
@@ -127,7 +151,8 @@ interface LocationPlugin {
     stopForeground(): boolean;
     getLastKnownLocation(provider: string): Location;
     isLocationEnabled(): boolean;
-    getProviders(): string[];
+    getAllProvider(): string[];
+    getProvider(name: string): LocationProvider
     isProviderEnabled(): boolean;
     readDiagnostics(): LocationDiagnostics;
 
@@ -142,9 +167,41 @@ interface LocationPlugin {
 
 ```ts
 interface LocationFilter {
-    ids?: string[];
-    limit?: number;
-    ...
+
+ /**
+  * Array of ids of location.
+  */  
+  ids?: string[];
+
+ /**
+  * Maximum number of queried locations.
+  */
+  limit?: number;
+
+ /**
+  * Specific time of a location.
+  */
+  time?: number;
+
+ /**
+  * Time from where locations will be queried. 
+  */
+  timeFrom?: number;
+
+ /**
+  * Time until locations will be queried.
+  */
+  timeTo?: number;
+
+ /**
+  * Field which to sort by.
+  */
+  sortField?: string;
+
+ /**
+  * Ascending if true, descending otherwise.
+  */
+  sortOrder?: boolean;
 }
 ```
 
@@ -152,15 +209,16 @@ interface LocationFilter {
 
 ```ts
 interface LocationUpdateEvent {
-    /**
-     * Location update request id
-     */
-    requestId: string;
+    
+  /**
+   * Location update request id.
+   */
+   requestId: string;
 
-    /**
-     * Location provided
-     */
-    location: Location;
+  /**
+   * Location provided.
+   */
+   location: Location;
 }
 ```
 
@@ -168,20 +226,20 @@ interface LocationUpdateEvent {
 
 ```ts
 interface LocationStatusChangedEvent {
-    /**
-     * Provider name. Is null till API level 29.
-     */
-    provider?: string;
+  /**
+   * Provider name. Is null till API level 29.
+   */
+   provider?: string;
 
-    /**
-     * Status of provider
-     */
-    status: ProviderStatus;
+  /**
+   * Status of provider.
+   */
+   status: ProviderStatus;
 
-    /**
-     * Friendly name of status.
-     */
-    statusName: string;
+  /**
+   * Friendly name of status.
+   */
+   statusName: string;
 }
 ```
 
@@ -199,15 +257,15 @@ export enum ProviderStatus {
 
 ```ts
 interface ProviderEnabledEvent {
-    /**
-     * Provider name. Is null till API level 29.
-     */
-    provider?: string;
+  /**
+   * Provider name. Is null till API level 29.
+   */
+   provider?: string;
 
-    /**
-     * If provider is disabled or enabled
-     */
-    enabled: boolean;
+  /**
+   * If provider is disabled or enabled.
+   */
+   enabled: boolean;
 }
 ```
 
@@ -215,30 +273,78 @@ interface ProviderEnabledEvent {
 
 ```ts
 interface ProximityAlertEvent {
-    /**
-     * Unique id of event.
-     */
-    id: string;
+  /**
+   * Unique id of event.
+   */
+   id: string;
 
-    /**
-     * Id of related proximity alert.
-     */
-    alertId: string;
+  /**
+   * Id of related proximity alert.
+   */
+   alertId: string;
 
-    /**
-     * UTC time of this event, in milliseconds since January 1, 1970.
-     */
-    time: number;
+  /**
+   * UTC time of this event, in milliseconds since January 1, 1970.
+   */
+   time: number;
 
-    /**
-     * If device is entering or exiting region.
-     */
-    entering: boolean;
+  /**
+   * If device is entering or exiting region.
+   */
+   entering: boolean;
+}
+```
 
+### ProximityAlertEventFilter
+
+```ts
+interface ProximityAlertEventFilter {
+  
+ /**
+  * Array of ids of proximity alert.
+  */  
+  ids?: string[];
+
+ /**
+  * Array of AlertIds of proximity alert.
+  */  
+  alertIds?: string[];
+
+ /**
+  * Maximum number of queried proximity alerts.
+  */
+  limit?: number;
+
+ /**
+  * Specific time of a proximity alert.
+  */
+  time?: number;
+
+ /**
+  * Time from where proximity alerts will be queried. 
+  */
+  timeFrom?: number;
+
+ /**
+  * Time until proximity alerts will be queried.
+  */
+  timeTo?: number;
+
+ /**
+  * Field which to sort by.
+  */
+  sortField?: string;
+
+ /**
+  * Ascending if true, descending otherwise.
+  */
+  sortOrder?: boolean;
 }
 ```
 
 ## Actions
+
+See [USAGE_LOCATION] for detailed description of the actions.
 
 ### setConfig
 
@@ -283,11 +389,19 @@ Resume location updates and proximity alerts.
 
 ### getLocations
 
-Get locations. Might be filtered.
+Get locations filtered by [LocationFilter].
 
 ### deleteLocations
 
-Delete locations. Might be filtered.
+Delete locations filtered by [LocationFilter].
+
+### getProximityAlertEvents
+
+Get proximity alert events fitlered by [ProximityAlertEventFilter].
+
+### deleteProximityAlertEvents
+
+Delete proximity alert events filterd by [ProximityAlertEventFilter].
 
 ### startForeground
 
@@ -307,10 +421,13 @@ fix obtained from the given provider.
 
 Get current enabled/disabled state of location.
 
-### getProviders
-
+### getAllProvider
 
 Get all known providers.
+
+### getProvider
+
+Returns a provider based on given provider name.
 
 ### isProviderEnabled
 
@@ -318,7 +435,23 @@ Checks is given provider is enabled.
 
 ### readDiagnostics
 
-Read diagbostics.
+Read diagnostics.
+
+### onLocationStatusChanged
+
+Listen to location mode changes.
+
+### onLocationUpdate
+
+Listen to location updates.
+
+### onProviderEnabled
+
+Listen to location providers.
+
+### onProximityAlert
+
+Listen to proximity alerts.
 
 # System design
 
@@ -395,31 +528,52 @@ to handle location updates in [broadcasts].
 
 ```ts
 interface LocationConfig {
-    /**
-     * Location update requests.
-     */
-    locationUpdateRequests: { [key: string]: LocationUpdateRequest };
+  /**
+   * Location update requests.
+   */
+  locationUpdateRequests?: { [key: string]: LocationUpdateRequest };
 
-    /**
-     * Proximity alerts.
-     */
-    proximityAlerts: { [key: string]: ProximityAlert };
+  /**
+   * Proximity alerts.
+   */
+  proximityAlerts?: { [key: string]: ProximityAlert };
 
-    /**
-     * Database configuration.
-     */
-    db: LocationDbConfig;
+  /**
+   * Database configuration.
+   */
+  db?: LocationDbConfig;
 
-    /**
-     * If app should stay in foreground to actively receive 
-     * location updates when not in foreground.
-     */
-    foreground: boolean;
+  /**
+   * If app should stay in foreground to actively receive
+   * location updates when not in foreground.
+   */
+  foreground?: boolean;
 
-    /**
-     * If location updates and proximity updates should be paused.
-     */
-    paused: boolean;
+  /**
+   * If location updates and proximity updates should be paused.
+   */
+  paused?: boolean;
+}
+```
+
+### LocationDbConfig
+
+```ts
+interface LocationDbConfig {
+  /**
+   * Directory for database
+   */
+  directory?: string;
+
+  /**
+   * Encryption key for database
+   */
+  key?: number[];
+
+  /**
+   * Name of database file
+   */
+  name?: string;
 }
 ```
 
@@ -431,36 +585,36 @@ Please see [requestLocationUpdates] for details.
 
 ```ts
 interface LocationUpdateRequest {
-    /**
-     * Unique id to update/delete request.
-     */
-    id: string;
+  /**
+   * Unique id to update/delete request.
+   */
+  id: string;
 
-    /**
-     * Optional criteria for location updates.
-     */
-    criteria?: LocationCriteria;
+  /**
+   * Optional criteria for location updates.
+   */
+  criteria?: LocationCriteria;
 
-    /**
-     * Minimum time interval between location updates, in milliseconds.
-     */
-    minTime: number;
+  /**
+   * Minimum time interval between location updates, in milliseconds.
+   */
+  minTime: number;
 
-    /**
-     * Minimum distance between location updates, in meters.
-     */
-    minDistance: number;
+  /**
+   * Minimum distance between location updates, in meters.
+   */
+  minDistance: number;
 
-    /**
-     * The name of the provider with which to register.
-     */
-    provider?: LocationProvider;
+  /**
+   * The name of the provider with which to register.
+   */
+  provider?: LocationProvider;
 
-    /**
-     * If only a single update is requested.
-     * Defaults to false.
-     */
-    single: boolean;
+  /**
+   * If only a single update is requested.
+   * Default is false.
+   */
+  single: boolean;
 }
 ```
 
@@ -613,7 +767,7 @@ const POWER_HIGH: number = 3; // (0x00000003)
 type LocationProvider = "gps" | "network" | "passive"
 ```
 
-### ProximityAlert
+## ProximityAlert
 
 All details are taken from [addProximityAlert].
 
@@ -643,27 +797,6 @@ interface ProximityAlert {
      * Time for this proximity alert, in milliseconds, or -1 to indicate no expiration
      */
     expiration: number;
-}
-```
-
-## LocationDbConfig
-
-```ts
-interface LocationDbConfig {
-    /**
-     * Directory for database
-     */
-    directory?: string;
-
-    /**
-     * Encryption key for database
-     */
-    key?: number[];
-    
-    /**
-     * Name of database file
-     */
-    name?: string;
 }
 ```
 
@@ -721,3 +854,6 @@ interface LocationDiagnostics {
 [realm]: https://realm.io/
 [PendingIntent]: https://developer.android.com/reference/android/app/PendingIntent.html
 [PendingIntent.equals]: https://developer.android.com/reference/android/app/PendingIntent.html#equals(java.lang.Object)
+[USAGE_LOCATION]: https://github.com/dff-solutions/dff.CordovaPlugin.Shuttleworker2/blob/dev-location/docs/USAGE_LOCATION.md
+[LocationFilter]: ###LocationFilter
+[ProximityAlertEventFilter]: ###ProximityAlertEventFilter
