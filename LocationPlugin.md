@@ -93,14 +93,14 @@ interface LocationPlugin {
      * Delete location update request.
      *
      * @param {string} id request id
-     * @return Deleted request or null if no request with this id exists.
+     * @return deleted request or null if no request with this id exists.
      */
     deleteLocationUpdateRequest(id: string): LocationUpdateRequest | null;
 
     /**
      * Get all known location update requests.
      *
-     * @return All requets.
+     * @return All requests.
      */
     getLocationUpdateRequests(): { [key: string]: LocationUpdateRequest };
 
@@ -108,7 +108,7 @@ interface LocationPlugin {
      * Add proximity alert.
      *
      * @param {ProximityAlert} alert alert
-     * @return Alert id.
+     * @return alert id.
      */
     requestProximityAlert(alert: ProximityAlert): string;
 
@@ -116,7 +116,7 @@ interface LocationPlugin {
      * Delete proximit alert.
      *
      * @param {string} id alert id
-     * @return Deleted request or null if no alert with this id exists.
+     * @return deleted request or null if no alert with this id exists.
      */
     deleteProximityAlert(id: string): ProximityAlert | null;
 
@@ -855,5 +855,5 @@ interface LocationDiagnostics {
 [PendingIntent]: https://developer.android.com/reference/android/app/PendingIntent.html
 [PendingIntent.equals]: https://developer.android.com/reference/android/app/PendingIntent.html#equals(java.lang.Object)
 [USAGE_LOCATION]: https://github.com/dff-solutions/dff.CordovaPlugin.Shuttleworker2/blob/dev-location/docs/USAGE_LOCATION.md
-[LocationFilter]: ###LocationFilter
-[ProximityAlertEventFilter]: ###ProximityAlertEventFilter
+[LocationFilter]: #locationfilter
+[ProximityAlertEventFilter]: #proximityalerteventfilter
