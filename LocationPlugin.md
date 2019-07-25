@@ -787,12 +787,12 @@ interface ProximityAlert {
     longitude: number;
 
     /**
-     * The radius of the central point of the alert region, in meters
+     * The radius of the central point of the alert region, in meters.
      */
     radius: number;
 
     /**
-     * Time for this proximity alert, in milliseconds, or -1 to indicate no expiration
+     * Time for this proximity alert, in milliseconds, or -1 to indicate no expiration.
      */
     expiration: number;
 }

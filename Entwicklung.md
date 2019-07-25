@@ -137,7 +137,7 @@ Die wichtigsten Punkte sind
 
 - [x] Dagger Komponente `PingCore`
     - [ ] provide `LocationCoreComponent` und dazugehörige Klassen
-- [ ] Abruf von Positionen ([LocationPlugin]) und setzen im [Ping] entsprechend
+- [x] Abruf von Positionen ([LocationPlugin]) und setzen im [Ping] entsprechend
     der [PingPlugin-Konfiguration]
 
 ## [ShuttlePingLocation]
@@ -151,7 +151,6 @@ Die wichtigsten Punkte sind
 - [ ] Ping
     - `ping-core` :fast_forward: `dff-cordova-plugin-ping-core`
     - `ping-plugin` :fast_forward: `dff-cordova-plugin-ping`
-    - `shared` :fast_forward: `dff-cordova-plugin-shared`
 - [ ] Location
     - `location-core` :fast_forward: `dff-cordova-plugin-location-core`
     - `location-plugin` :fast_forward: `dff-cordova-plugin-location`
