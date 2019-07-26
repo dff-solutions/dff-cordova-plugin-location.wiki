@@ -70,7 +70,7 @@ Die wichtigsten Punkte sind
     - [x] **Trigger bem aktualisieren der Konfiguration** :exclamation:
         - **Roter Kasten** `LocationConfigUpdateManager`
     - [x] Unit- und Instrumentation-Tests
-- [ ] `BroadcastReceiver`
+- [x] `BroadcastReceiver`
     - [x] Events werfen
         - [x] Positions Update
         - [x] Geofence
