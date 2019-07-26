@@ -761,6 +761,8 @@ const POWER_HIGH: number = 3; // (0x00000003)
 
 ## LocationProvider
 
+Please see [LocationProvider] for more details.
+
 ```ts
 type LocationProvider = "gps" | "network" | "passive"
 ```
@@ -855,3 +857,4 @@ interface LocationDiagnostics {
 [USAGE_LOCATION]: https://github.com/dff-solutions/dff.CordovaPlugin.Shuttleworker2/blob/dev-location/docs/USAGE_LOCATION.md
 [LocationFilter]: #locationfilter
 [ProximityAlertEventFilter]: #proximityalerteventfilter
+[LocationProvider]: https://developer.android.com/reference/android/location/LocationProvider
