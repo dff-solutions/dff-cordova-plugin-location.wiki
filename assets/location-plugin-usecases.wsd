@@ -7,24 +7,24 @@ left to right direction
 frame "LocationPlugin-Use Cases" {
     :App: as app << Application >>
 
-    rectangle ping {
-        app --> (configure)
-        app --> (read config)
-        app --> (request location update)
-        app --> (delete location update request)
-        app --> (request proximity alert)
-        app --> (delete proximity alert request)
-        app --> (pause)
-        app --> (resume)
-        app --> (get locations)
-        app --> (delete locations)
-        app --> (start foreground)
-        app --> (stop foreground)
+    rectangle location {
+        app --> (configure / read config)
+        app --> (delete/get/request location update)
+        app --> (delete/get/request proximity alert)
+        app --> (pause/resume)
+        app --> (delete/get locations)
+        app --> (delete/get proximity alert events)
+        app --> (start/stop foreground)
         app --> (getLastKnownLocation)
         app --> (isLocationEnabled)
-        app --> (get providers)
+        app --> (getAllProviders)
+        app --> (getProviders)
         app --> (isProviderEnabled)
         app --> (read diagnostics)
+        app --> (onLocationUpdate)
+        app --> (onProximityAlert)
+        app --> (onLocationStatusChanged)
+        app --> (onProviderEnabled)
     }
 }
 @enduml

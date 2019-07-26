@@ -4,13 +4,17 @@ skinparam shadowing false
 skinparam monochrome true
 
 interface Location {
-    +id: string
-    +accuracy: number
-    +altitude?: number
-    +bearing: number
-    +latitude: number
-    +longitude: number
-    +speed?: number
-    +time: number
+  id: string;
+  accuracy?: number; 
+  altitude?: number; 
+  bearing?: number; 
+  bearingAccuracy?: number; 
+  latitude: number; 
+  longitude: number; 
+  speed?: number; 
+  speedAccuracy?: number; 
+  provider?: string;
+  time: number; 
+  verticalAccuracy?: number; 
 }
 @enduml
