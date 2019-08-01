@@ -136,7 +136,7 @@ Die wichtigsten Punkte sind
 ## [PingPlugin]
 
 - [x] Dagger Komponente `PingCore`
-    - [ ] provide `LocationCoreComponent` und dazugehörige Klassen
+    - [x] provide `LocationCoreComponent` und dazugehörige Klassen
 - [x] Abruf von Positionen ([LocationPlugin]) und setzen im [Ping] entsprechend
     der [PingPlugin-Konfiguration]
 
@@ -157,8 +157,8 @@ Die wichtigsten Punkte sind
 
 ### Dokumentation
 
-- [ ] Wikis
-- [ ] `Usage.md`
+- [x] Wikis
+- [x] `Usage.md`
 
 [ShuttlePingLocation]: https://github.com/dff-solutions/dff-cordova-plugin-ping/wiki/ShuttlePingLocation
 [LocationPlugin]: https://github.com/dff-solutions/dff-cordova-plugin-location
