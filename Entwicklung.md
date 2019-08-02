@@ -13,6 +13,7 @@
     - [[PingPlugin]](#pingplugin)
     - [[ShuttlePingLocation]](#shuttlepinglocation-1)
         - [Module in Repositories verschieben ([ShuttlePingLocation])](#module-in-repositories-verschieben-shuttlepinglocation)
+        - [Module publizieren](#module-publizieren)
         - [Dokumentation](#dokumentation)
 
 <!-- /TOC -->
@@ -145,15 +146,28 @@ Die wichtigsten Punkte sind
 ### Module in Repositories verschieben ([ShuttlePingLocation])
 
 - [ ] Shared
-    - `shared` :fast_forward: `dff-cordova-plugin-shared`
+    - [ ]`shared` :fast_forward: `dff-cordova-plugin-shared`
 - [ ] Shuttle
-    - `shuttle-core` :fast_forward: `dff-cordova-plugin-shuttle-core`
+    - [ ]`shuttle-core` :fast_forward: `dff-cordova-plugin-shuttle-core`
 - [ ] Ping
-    - `ping-core` :fast_forward: `dff-cordova-plugin-ping-core`
-    - `ping-plugin` :fast_forward: `dff-cordova-plugin-ping`
+    - [ ] `ping-core` :fast_forward: `dff-cordova-plugin-ping-core`
+    - [x]`ping-plugin` :fast_forward: `dff-cordova-plugin-ping`
 - [ ] Location
-    - `location-core` :fast_forward: `dff-cordova-plugin-location-core`
-    - `location-plugin` :fast_forward: `dff-cordova-plugin-location`
+    - [ ]`location-core` :fast_forward: `dff-cordova-plugin-location-core`
+    - [x]`location-plugin` :fast_forward: `dff-cordova-plugin-location`
+
+### Module publizieren
+
+- [ ] Shared
+    - [ ]`shared` publizieren 
+- [ ] Shuttle
+    - [ ]`shuttle-core` publizieren 
+- [ ] Ping
+    - [ ] `ping-core` publizieren 
+    - [ ]`ping-plugin` publizieren 
+- [ ] Location
+    - [ ]`location-core` publizieren 
+    - [ ]`location-plugin` publizieren 
 
 ### Dokumentation
 
