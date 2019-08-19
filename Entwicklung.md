@@ -151,10 +151,10 @@ Die wichtigsten Punkte sind
     - [ ] `shuttle-core` :fast_forward: `dff-cordova-plugin-shuttle-core`
 - [ ] Ping
     - [ ] `ping-core` :fast_forward: `dff-cordova-plugin-ping-core`
-    - [x] `ping-plugin` :fast_forward: `dff-cordova-plugin-ping`
+    - [ ] `ping-plugin` :fast_forward: `dff-cordova-plugin-ping`
 - [ ] Location
     - [ ] `location-core` :fast_forward: `dff-cordova-plugin-location-core`
-    - [x] `location-plugin` :fast_forward: `dff-cordova-plugin-location`
+    - [ ] `location-plugin` :fast_forward: `dff-cordova-plugin-location`
 
 ### Module publizieren
 
